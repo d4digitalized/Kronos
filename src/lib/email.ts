@@ -4,6 +4,11 @@
 export const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "https://kronos.digitalized.cz";
 
+/** Dočasné vypnutí všech notifikačních e-mailů (komentáře, zmínky,
+ *  přiřazení, denní přehled). Upozornění v aplikaci běží dál. Zapnout zpět:
+ *  false + deploy. Zavedeno 20. 11. 2026 po hromadném odeslání staré fronty. */
+export const NOTIFY_EMAILS_PAUSED = true;
+
 // display name v uvozovkách — tečka je v RFC 5322 speciální znak
 const FROM = process.env.EMAIL_FROM ?? '"Kronos." <kronos@digitalized.cz>';
 

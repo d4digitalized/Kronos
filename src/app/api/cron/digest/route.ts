@@ -4,7 +4,13 @@
 import { NextResponse } from "next/server";
 import { isCronAuthorized } from "@/lib/cronAuth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { APP_URL, emailLayout, escapeHtml, sendEmail } from "@/lib/email";
+import {
+  APP_URL,
+  emailLayout,
+  escapeHtml,
+  NOTIFY_EMAILS_PAUSED,
+  sendEmail,
+} from "@/lib/email";
 
 type DigestTask = {
   id: string;
@@ -32,6 +38,7 @@ export async function GET(req: Request) {
   if (!isCronAuthorized(req)) {
     return new Response("Unauthorized", { status: 401 });
   }
+  if (NOTIFY_EMAILS_PAUSED) return NextResponse.json({ paused: true });
 
   const supabase = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);

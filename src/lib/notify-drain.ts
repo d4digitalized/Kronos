@@ -4,7 +4,14 @@
 // souběžné běhy jsou bezpečné.
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { APP_URL, emailLayout, escapeHtml, replyAddress, sendEmail } from "@/lib/email";
+import {
+  APP_URL,
+  emailLayout,
+  escapeHtml,
+  NOTIFY_EMAILS_PAUSED,
+  replyAddress,
+  sendEmail,
+} from "@/lib/email";
 
 type QueueRow = {
   id: string;
@@ -160,6 +167,15 @@ export async function drainNotifications(): Promise<{
   sent: number;
 }> {
   const supabase = createAdminClient();
+  if (NOTIFY_EMAILS_PAUSED) {
+    // e-maily vypnuté: frontu jen odbavit bez odeslání, ať po zapnutí
+    // neodejde hromadně všechno, co se mezitím nastřádalo
+    const { count } = await supabase
+      .from("notifications")
+      .update({ emailed_at: new Date().toISOString() }, { count: "exact" })
+      .is("emailed_at", null);
+    return { processed: count ?? 0, sent: 0 };
+  }
   const { data } = await supabase
     .from("notifications")
     .select("*")
