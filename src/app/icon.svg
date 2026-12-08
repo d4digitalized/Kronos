@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <circle cx="16" cy="16" r="13" fill="#0e7569" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>@media (prefers-color-scheme: dark){polygon{stroke:#f2eadb}}</style><polygon points="65.1,40.9 53.1,93.0 32.1,91.7 5.6,57.6 10.2,37.7" fill="#2F7A68" stroke="#221d19" stroke-width="4.5" stroke-linejoin="round"/><polygon points="79.1,29.2 67.9,8.3 46.9,7.0 10.2,37.7 65.1,40.9" fill="#f2eadb" stroke="#221d19" stroke-width="4.5" stroke-linejoin="round"/><polygon points="94.4,42.4 79.1,29.2 65.1,40.9 53.1,93.0 89.8,62.3" fill="#221d19" stroke="#221d19" stroke-width="4.5" stroke-linejoin="round"/><polygon points="79.1,29.2 94.4,42.4 67.9,8.3" fill="#221d19" stroke="#221d19" stroke-width="4.5" stroke-linejoin="round"/></svg>
