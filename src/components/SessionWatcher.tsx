@@ -8,7 +8,7 @@ import { cacheClear } from "@/lib/viewCache";
 // aplikace dál běžela „mrtvá" — v logu 40 minut odmítnutých dotazů, Start
 // timeru nic neudělal, jen hláška „obnov stránku". Teď rovnou přihlášení
 // a po něm zpátky na stejnou stránku.
-const NO_REDIRECT = ["/login", "/auth", "/oauth"];
+const NO_REDIRECT = ["/login", "/auth", "/oauth", "/hodiny/"];
 
 export default function SessionWatcher() {
   useEffect(() => {

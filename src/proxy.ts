@@ -17,6 +17,7 @@ const PUBLIC_PATHS = [
   "/api/oauth",
   "/oauth",
   "/.well-known",
+  "/hodiny/", // veřejné součty hodin, chrání je tajný token v adrese
 ];
 
 // Obnova tokenu při výpadku Auth jinak běží s opakováním ~30 s (a bez
